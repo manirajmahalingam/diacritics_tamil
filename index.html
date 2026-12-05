@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b3fa8">
+<title>Tamil vowel sign flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6fb; --card:#ffffff; --ink:#1d1d2b; --ink2:#5b5b72; --line:#dcdcea;
+  --accent:#3b3fa8; --accent-bg:#e8e9fa;
+  --short:#0f6e56; --short-bg:#dff3ec;
+  --long:#8a4b08; --long-bg:#fcebd3;
+  --other:#5b5b72; --other-bg:#ececf4;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14141f; --card:#1f1f2e; --ink:#f0f0fa; --ink2:#a8a8c0; --line:#34344a;
+    --accent:#9ea2ff; --accent-bg:#2b2c55;
+    --short:#7ee0c0; --short-bg:#12372d;
+    --long:#f6c37a; --long-bg:#43290a;
+    --other:#a8a8c0; --other-bg:#2a2a3d;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex; justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+}
+main{width:100%; max-width:460px}
+h1{font-size:20px; font-weight:500; margin:4px 0 14px}
+.bar{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px}
+.count{font-size:14px; color:var(--ink2)}
+.tag{font-size:14px; font-weight:500; padding:5px 14px; border-radius:8px}
+.tag.short{background:var(--short-bg); color:var(--short)}
+.tag.long{background:var(--long-bg); color:var(--long)}
+.tag.other{background:var(--other-bg); color:var(--other)}
+.lhead{font-size:14px; color:var(--ink2); margin-bottom:6px}
+.letters{display:flex; gap:8px; align-items:center; margin-bottom:12px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin}
+.chip{
+  font:inherit; font-size:22px; min-width:48px; height:44px; padding:0 10px; flex-shrink:0;
+  border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+.card{
+  width:100%; min-height:420px; background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; cursor:pointer; font:inherit; color:inherit; touch-action:pan-y;
+}
+.matra{font-size:clamp(96px,32vw,140px); line-height:1.5; color:var(--accent); font-weight:500}
+.vrow{display:flex; align-items:baseline; gap:12px; margin-top:2px}
+.vrow small{font-size:14px; color:var(--ink2)}
+.vowel{font-size:46px; font-weight:500}
+.sound{font-size:42px; font-weight:700; letter-spacing:5px; color:var(--accent); margin-top:2px}
+.pos{font-size:14px; color:var(--ink2); margin-top:10px}
+.hint{font-size:13px; color:var(--ink2); margin-top:16px}
+.back{display:none; flex-direction:column; align-items:center; gap:10px}
+.card.flipped .front{display:none}
+.card.flipped .back{display:flex}
+.name{font-size:30px; font-weight:500}
+.example{font-size:64px; line-height:1.4}
+.exsound{font-size:26px; font-weight:700; letter-spacing:4px; color:var(--accent)}
+.eq{font-size:20px; color:var(--ink2)}
+.note{font-size:16px; color:var(--ink2)}
+.words{font-size:20px; margin-top:6px}
+.controls{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px}
+.btn{
+  font:inherit; font-size:16px; height:48px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn.main{background:var(--accent); color:var(--card); border-color:var(--accent)}
+.btn.wide{grid-column:1/-1}
+.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.foot{font-size:13px; color:var(--ink2); text-align:center; margin-top:14px}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tamil vowel signs (உயிர்மெய் குறியீடுகள்)</h1>
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <span class="tag" id="tag"></span>
+  </div>
+  <div class="lhead">Show on a letter (swipe the row to see all)</div>
+  <div class="letters" role="group" aria-label="Show sign on a letter"></div>
+  <button class="card" id="card" aria-live="polite" aria-label="Flashcard, tap to flip">
+    <div class="front">
+      <div class="matra" id="glyph"></div>
+      <div class="vrow"><small id="lab"></small><span class="vowel" id="vowel"></span></div>
+      <div class="sound" id="sound"></div>
+      <div class="pos" id="pos"></div>
+      <div class="hint">Tap the card to see examples</div>
+    </div>
+    <div class="back">
+      <div class="name" id="name"></div>
+      <div class="example" id="example"></div>
+      <div class="exsound" id="exsound"></div>
+      <div class="eq" id="eq"></div>
+      <div class="note" id="note"></div>
+      <div class="words" id="words"></div>
+    </div>
+  </button>
+  <div class="controls">
+    <button class="btn" id="prev">Previous</button>
+    <button class="btn main" id="flip">Flip</button>
+    <button class="btn" id="next">Next</button>
+    <button class="btn wide" id="shuffle">Shuffle cards</button>
+  </div>
+  <p class="foot">Short = குறில் (1 beat). Long = நெடில் (2 beats). Keyboard: arrows to move, space to flip.</p>
+</main>
+<script>
+var DATA=[
+ {m:"",v:"அ",s:"A",n:"அ: no sign needed",t:"குறில் (short)",k:"short",pos:"every consonant already has அ inside",w:"அம்மா, அப்பா",inh:1},
+ {m:"ா",v:"ஆ",s:"AA",n:"ஆ குறியீடு",t:"நெடில் (long)",k:"long",pos:"after the letter",w:"பாடம், காலம்"},
+ {m:"ி",v:"இ",s:"I",n:"இ குறியீடு",t:"குறில் (short)",k:"short",pos:"above the letter",w:"கிளி, பிள்ளை"},
+ {m:"ீ",v:"ஈ",s:"EE",n:"ஈ குறியீடு",t:"நெடில் (long)",k:"long",pos:"above the letter, curled",w:"தீ, மீன்"},
+ {m:"ு",v:"உ",s:"U",n:"உ குறியீடு",t:"குறில் (short)",k:"short",pos:"below or after the letter (changes by letter)",w:"குடை, புலி"},
+ {m:"ூ",v:"ஊ",s:"OO",n:"ஊ குறியீடு",t:"நெடில் (long)",k:"long",pos:"below or after the letter (changes by letter)",w:"பூ, கூடை"},
+ {m:"ெ",v:"எ",s:"E",n:"எ குறியீடு",t:"குறில் (short)",k:"short",pos:"before the letter, one hook",w:"செடி, பெட்டி"},
+ {m:"ே",v:"ஏ",s:"AY",n:"ஏ குறியீடு",t:"நெடில் (long)",k:"long",pos:"before the letter, two hooks",w:"தேன், மேகம்"},
+ {m:"ை",v:"ஐ",s:"AI",n:"ஐ குறியீடு",t:"நெடில் (long)",k:"long",pos:"before the letter, with a leaf shape",w:"கை, மலை"},
+ {m:"ொ",v:"ஒ",s:"O",n:"ஒ குறியீடு",t:"குறில் (short)",k:"short",pos:"before and after the letter",w:"கொடி, பொம்மை",note:"ொ = ெ + ா"},
+ {m:"ோ",v:"ஓ",s:"OH",n:"ஓ குறியீடு",t:"நெடில் (long)",k:"long",pos:"before and after the letter",w:"கோடு, மோர்",note:"ோ = ே + ா"},
+ {m:"ௌ",v:"ஔ",s:"AU",n:"ஔ குறியீடு",t:"நெடில் (long)",k:"long",pos:"before and after the letter",w:"கௌரி, சௌகரியம்",note:"ௌ = ெ + ள"},
+ {m:"்",v:"மெய்",s:"",n:"புள்ளி (pulli)",t:"மெய் (pure consonant)",k:"other",pos:"dot above the letter",w:"மீன், கண்",pulli:1}
+];
+var LETTERS=[{c:"\u25CC",l:""},{c:"க",l:"K"},{c:"ங",l:"NG"},{c:"ச",l:"CH"},{c:"ஞ",l:"NY"},{c:"ட",l:"T"},{c:"ண",l:"NN"},{c:"த",l:"TH"},{c:"ந",l:"NH"},{c:"ப",l:"P"},{c:"ம",l:"M"},{c:"ய",l:"Y"},{c:"ர",l:"R"},{c:"ல",l:"L"},{c:"வ",l:"V"},{c:"ழ",l:"ZH"},{c:"ள",l:"LL"},{c:"ற",l:"RR"},{c:"ன",l:"N"}];
+var order=DATA.map(function(_,i){return i});
+var idx=0, flipped=false, letter=0;
+var $=function(id){return document.getElementById(id)};
+
+var lettersBox=document.querySelector(".letters");
+LETTERS.forEach(function(L,i){
+  var b=document.createElement("button");
+  b.className="chip"; b.type="button"; b.textContent=L.c;
+  b.setAttribute("aria-pressed", i===letter);
+  b.setAttribute("aria-label", i===0?"Dotted circle":"Letter "+L.c);
+  b.onclick=function(){
+    letter=i; flipped=false;
+    Array.prototype.forEach.call(lettersBox.querySelectorAll(".chip"),function(x,j){x.setAttribute("aria-pressed", j===i)});
+    render();
+  };
+  lettersBox.appendChild(b);
+});
+
+function render(){
+  var d=DATA[order[idx]], L=LETTERS[letter];
+  var base=letter===0?"க":L.c, baseLat=letter===0?"K":L.l;
+  $("count").textContent=(idx+1)+" / "+DATA.length;
+  var tag=$("tag"); tag.textContent=d.t; tag.className="tag "+d.k;
+  if(d.inh){
+    $("glyph").textContent=base;
+    $("sound").textContent=baseLat+d.s;
+  }else{
+    $("glyph").textContent=L.c+d.m;
+    $("sound").textContent=(L.l+d.s)||"no vowel";
+  }
+  $("lab").textContent=d.pulli?"Removes the vowel:":"Same as vowel";
+  $("vowel").textContent=d.v;
+  $("pos").textContent=(d.inh?"":"Position: ")+d.pos;
+  $("name").textContent=d.n;
+  $("example").textContent=base+d.m;
+  $("exsound").textContent=d.pulli?baseLat:baseLat+d.s;
+  if(d.inh) $("eq").textContent=base+" = "+base+"\u0BCD + அ";
+  else if(d.pulli) $("eq").textContent=base+" + \u25CC"+d.m+" = "+base+d.m;
+  else $("eq").textContent=base+" + \u25CC"+d.m+" = "+base+d.m;
+  $("note").textContent=d.note||"";
+  $("words").textContent="Words: "+d.w;
+  $("card").classList.toggle("flipped",flipped);
+}
+function flip(){flipped=!flipped; render();}
+function next(){idx=(idx+1)%DATA.length; flipped=false; render();}
+function prev(){idx=(idx-1+DATA.length)%DATA.length; flipped=false; render();}
+function shuffle(){
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t;}
+  idx=0; flipped=false; render();
+}
+$("card").onclick=flip;
+$("flip").onclick=flip;
+$("next").onclick=next;
+$("prev").onclick=prev;
+$("shuffle").onclick=shuffle;
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")next();
+  else if(e.key==="ArrowLeft")prev();
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();flip();}
+});
+var sx=null;
+$("card").addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+$("card").addEventListener("touchend",function(e){
+  if(sx===null)return;
+  var dx=e.changedTouches[0].clientX-sx; sx=null;
+  if(Math.abs(dx)>50){ if(dx<0)next(); else prev(); }
+});
+render();
+</script>
+</body>
+</html>
